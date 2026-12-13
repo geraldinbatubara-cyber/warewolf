@@ -9,3 +9,6 @@ Closed synchronous beta. No external database, no Neon account. The Community Cl
 4. Confirm the beta access gate. Share the actual HTTPS URL and beta key privately; each player creates a distinct username/password (not a reused important password). Host creates a room and shares the invite code. Test two phones on independent networks and then a full 6–8-player game, including reconnect, hidden roles, ritual, voting, victory and rematch. Do not expose to unrestricted public audiences.
 
 Do not push updates while a match is active. SQLite is suitable for a limited single-instance beta, not guaranteed durable hosting. Use PostgreSQL only when persistent accounts/history or more robust asynchronous play becomes necessary.
+
+## Public access update
+Set `WHV_PUBLIC_ACCESS = true` in Streamlit Secrets (TOML boolean, not a quoted string). The old key may be retained for reverting to closed beta; players are not prompted in public mode. Account login, private room invites and cloud rate limits remain enabled. Deploy only between games, and smoke-test a new browser session. To restore the beta gate, set `WHV_PUBLIC_ACCESS = false` and retain a valid `WHV_BETA_KEY`.

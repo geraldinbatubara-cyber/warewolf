@@ -36,3 +36,28 @@ def test_cloud_access_driven_phase(tmp_path):
     assert b.game_view(names[0],code)['phase']=='NIGHT_ACTION'
     now[0]+=120
     assert a.game_view(names[1],code)['phase']=='DAY_DISCUSSION'
+
+
+def test_public_mode_uses_same_database_without_beta_key(tmp_path):
+    path, key = cloud_settings({'WHV_PUBLIC_ACCESS': True}, tmp_path)
+    assert key is None
+    original, _ = cloud_settings({'WHV_BETA_KEY': 'x'*32}, tmp_path)
+    assert path == original
+    Store(original, False).register('alice', 'password123')
+    assert Store(path, False).login('alice', 'password123') == 'alice'
+
+def test_public_mode_ignores_old_key(tmp_path):
+    assert cloud_settings({'WHV_PUBLIC_ACCESS': True, 'WHV_BETA_KEY': 'old'}, tmp_path)[1] is None
+
+@pytest.mark.parametrize('value', ['true', 'false', 1, None])
+def test_public_mode_rejects_non_boolean(value, tmp_path):
+    with pytest.raises(ValueError):
+        cloud_settings({'WHV_PUBLIC_ACCESS': value, 'WHV_BETA_KEY': 'x'*32}, tmp_path)
+
+def test_public_mode_retains_rate_limit_guards():
+    import ast
+    tree = ast.parse((Path(__file__).resolve().parents[1] / 'app.py').read_text(encoding='utf-8'))
+    guards = [n for n in ast.walk(tree) if isinstance(n, ast.If) and isinstance(n.test, ast.Name) and n.test.id == 'rate_limited']
+    scopes = {call.args[1].value for guard in guards for node in guard.body for call in ast.walk(node) if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == 'limit'}
+    assert scopes == {'auth-global', 'auth-account', 'join', 'create'}
+    assert not any(isinstance(n, ast.If) and isinstance(n.test, ast.Name) and n.test.id == 'beta_key' for n in ast.walk(tree))

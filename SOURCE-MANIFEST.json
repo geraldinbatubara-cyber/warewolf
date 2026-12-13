@@ -13,11 +13,11 @@
   },
   {
     "path": "README.md",
-    "sha256": "b4ef436cf13db3f06444bba44944fd825c844f50be1db8820de16dde8b4da8f1"
+    "sha256": "6110c35066ef31540ff8f45b0bb447dc7bf741d4c9b19934c7192574257e148f"
   },
   {
     "path": "app.py",
-    "sha256": "2d3ee48499a31bc2fcdf41640df9039384d743224b4e6fec9c7da058407fed9f"
+    "sha256": "cfbc5b10dc148e8c8ab06d02af1ef7c61d25a510bbae6adaf323754586b02d9d"
   },
   {
     "path": "assets/icons/guardian.svg",
@@ -49,7 +49,7 @@
   },
   {
     "path": "docs/DEPLOYMENT.md",
-    "sha256": "f9bb374a3803630edd3297e0337a027114b17a67295201997bb97e781c60bd59"
+    "sha256": "b3e3d7443b098bee2907a618ec07ae4e853bf9e72c843b4f9d26497311377012"
   },
   {
     "path": "docs/TEST_EVIDENCE.txt",
@@ -89,7 +89,7 @@
   },
   {
     "path": "tests/test_community.py",
-    "sha256": "785f2f7cf3a039d176a5970dd0ba1b7c47c4a72fde142954e14caba939b35dc8"
+    "sha256": "e5760d3fd1be15d6c27d260266265f69b7504bc870a950c3411e2255a9f25032"
   },
   {
     "path": "tests/test_engine.py",
@@ -121,7 +121,7 @@
   },
   {
     "path": "werewolf/community.py",
-    "sha256": "5c68fa9266958a931e4de2e665aae6332969f15fd9ac1ba70a35dd5de1e838a8"
+    "sha256": "a44e49e4843bc1717aa313b982df5db973cc8118b08486acb6a8e428c07c137c"
   },
   {
     "path": "werewolf/engine.py",

@@ -16,7 +16,8 @@ def artwork(path):
 st.markdown('<style>'+ (ROOT/'assets/theme.css').read_text(encoding='utf-8')+'</style>',unsafe_allow_html=True)
 @st.cache_resource
 def db(path,uat): return Store(path,uat)
-if globals().get('WHV_COMMUNITY', False):
+community = globals().get('WHV_COMMUNITY', False)
+if community:
     from werewolf.community import cloud_settings
     try:
         path, beta_key = cloud_settings(st.secrets, ROOT)
@@ -29,6 +30,7 @@ else:
     beta_key=settings()
     uat=os.environ.get('WHV_UAT')=='1'
     store=db(os.environ.get('WHV_DB',str(ROOT/'.whv-local/dev.sqlite3')),uat)
+rate_limited = community or bool(beta_key)
 ritual=Ritual(store)
 ROLES={'Villager':('🏮','The villagers','Read the village. Trust carefully. Vote wisely.','gold'), 'Werewolf':('🐺','The pack','Choose a victim with your pack. Hide your identity.','red'), 'Seer':('🔮','The villagers','Investigate one living player each night.','violet'), 'Guardian':('🛡️','The villagers','Protect one other player. Do not repeat a target on consecutive nights.','blue')}
 PHASE={'ROLE_REVEAL':('✦','The Awakening','Your secret identity has been revealed.','night'), 'NIGHT_ACTION':('☾','Midnight Ritual','Everyone has a choice. No one knows yours.','night'), 'DAY_DISCUSSION':('☀','Village Square','Listen closely. Anyone could be lying.','day'), 'DAY_VOTING':('⚖','Village Tribunal','Choose who the village will eliminate.','vote'), 'VOTE_RUNOFF':('⚖','Final Tribunal','A tie divides the village. Vote again.','vote'), 'GAME_OVER':('✦','The Reckoning','Every secret has its price.','day')}
@@ -67,7 +69,7 @@ def login():
                 if kind=='register': st.caption('3–24 letters, digits or underscore · password at least 8 characters')
                 if st.form_submit_button('Enter the village' if kind=='login' else 'Create identity',type='primary',use_container_width=True):
                     def go():
-                        if beta_key:
+                        if rate_limited:
                             limit(store,'auth-global','all',60,60)
                             limit(store,'auth-account',name.strip().lower(),10,600)
                         st.session_state['user']=getattr(store,kind)(name,password)
@@ -116,7 +118,7 @@ def hall():
             code=st.text_input('Invite code',max_chars=8,placeholder='8-character code')
             if st.form_submit_button('Join private village',type='primary',use_container_width=True):
                 def join_room():
-                    if beta_key: limit(store,'join',p,15,300)
+                    if rate_limited: limit(store,'join',p,15,300)
                     st.session_state.update(room=store.join(p,code))
                 act(join_room)
     with create_tab:
@@ -139,7 +141,7 @@ def hall():
             rounds=st.number_input('Maximum rounds',1,30,10); reveal=st.checkbox('Reveal roles on elimination')
         if st.button('Open village',type='primary',use_container_width=True):
             def create_room():
-                if beta_key: limit(store,'create',p,5,3600)
+                if rate_limited: limit(store,'create',p,5,3600)
                 st.session_state.update(room=store.create(p,e.config(n,mode,d,counts,rounds,reveal)))
             act(create_room)
 
