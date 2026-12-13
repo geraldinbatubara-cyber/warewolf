@@ -1,0 +1,142 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "bb0923df273a25168efeb99bd483b26a1aa74f714d6a50274fe918436b7a27c2"
+  },
+  {
+    "path": ".streamlit/config.toml",
+    "sha256": "972dc5d601685cf28dd63d7649544262c86b2b46f02351dce87ea4ed9322472b"
+  },
+  {
+    "path": "Publish-Community.ps1",
+    "sha256": "4ae6d14a47ad0be45a9197120508faffad85c07b3dc293a8a6c7bbac619ea52c"
+  },
+  {
+    "path": "README.md",
+    "sha256": "b4ef436cf13db3f06444bba44944fd825c844f50be1db8820de16dde8b4da8f1"
+  },
+  {
+    "path": "app.py",
+    "sha256": "2d3ee48499a31bc2fcdf41640df9039384d743224b4e6fec9c7da058407fed9f"
+  },
+  {
+    "path": "assets/icons/guardian.svg",
+    "sha256": "2877e1a19aebaf2e0151b624e0e1959fba484cb771ba5625fa9e14690d33cbea"
+  },
+  {
+    "path": "assets/icons/seer.svg",
+    "sha256": "2d3614ad6ebbe08dcbc74e398db1d738218a82051644b5543e03b164f36b9a67"
+  },
+  {
+    "path": "assets/icons/villager.svg",
+    "sha256": "f219981e9dd7a3914eebed2b4461c31742fd6b443f3c12675b5b0868a689d513"
+  },
+  {
+    "path": "assets/icons/werewolf.svg",
+    "sha256": "939dfd6bf6c4393ff7a464d17858d32a1c7edb6aecefdd33291feea4201c3469"
+  },
+  {
+    "path": "assets/theme.css",
+    "sha256": "0eb0a0aa5b5936132f85f1d64acfeeba04730c73f7f3e2a650a542f7f28e5608"
+  },
+  {
+    "path": "assets/village-scene.svg",
+    "sha256": "f38466836a64513a030943fbba69e1c98f8c11cf5d19af6760a10bb89c7285c0"
+  },
+  {
+    "path": "cloud_start.py",
+    "sha256": "de6393b2f83ecedfab1c24e880fb8f205819d61178c64bfa20276283cf7432c9"
+  },
+  {
+    "path": "docs/DEPLOYMENT.md",
+    "sha256": "f9bb374a3803630edd3297e0337a027114b17a67295201997bb97e781c60bd59"
+  },
+  {
+    "path": "docs/TEST_EVIDENCE.txt",
+    "sha256": "22ce202dc9d3afbd58775dcb3c8daf89772e0afc13b93ec99a9134bdce227296"
+  },
+  {
+    "path": "docs/UAT_RUNBOOK.md",
+    "sha256": "6a4c2af61452a53308445550526c6ec28b65f4dbcf91dad8b4deb4747c9b849a"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "c67656a530906504cbe8ac22c9528e7089e9598f485fbd002c2c8a904f8221ed"
+  },
+  {
+    "path": "scripts/bootstrap.ps1",
+    "sha256": "c5ca16706475ecbc918773ca18830fdae98cf2bf39b5725e5b050e344820ce1b"
+  },
+  {
+    "path": "scripts/run-local.ps1",
+    "sha256": "9b99c5763122058be52430507a26b4cbd2dfb6fea95c48013bc5711169ee9ed5"
+  },
+  {
+    "path": "scripts/run-uat.ps1",
+    "sha256": "5a1128b567dd0f3a53c8de4959df2b6f9bd9854b67993de7318a46bc29afb657"
+  },
+  {
+    "path": "scripts/test.ps1",
+    "sha256": "5ee43a48c5121eee9f359bc2a6e2c961569b006f7502571accb0b6f4e402f5af"
+  },
+  {
+    "path": "streamlit_app.py",
+    "sha256": "188b4077187736b59285d496a315a0da18c2f1c3a56ac7b2021ee8ed81974e60"
+  },
+  {
+    "path": "tests/test_cloud.py",
+    "sha256": "2087e2484d7bf24273bd30e9c6791405ba408b2015908bd9a91880f3ff344951"
+  },
+  {
+    "path": "tests/test_community.py",
+    "sha256": "785f2f7cf3a039d176a5970dd0ba1b7c47c4a72fde142954e14caba939b35dc8"
+  },
+  {
+    "path": "tests/test_engine.py",
+    "sha256": "a856711f730791d238de1d02003b0786b07cfb3c6eae5d594d9a1c23781c95a7"
+  },
+  {
+    "path": "tests/test_presentation.py",
+    "sha256": "deebc2807b48586e44b31074a0c40c773ade2dd512fa7aea300fc1d268aa5936"
+  },
+  {
+    "path": "tests/test_ritual.py",
+    "sha256": "57aba81cce68533cf755e39252a9caf224568f8cb4fcb2568d1562d15f10f694"
+  },
+  {
+    "path": "tests/test_store.py",
+    "sha256": "694cbd0ee787107f41851eeb22b32a086fe9bc9381653be43f19a2893a769a82"
+  },
+  {
+    "path": "werewolf/__init__.py",
+    "sha256": "5540d20b66fdd4169da3c6288a44acf5f8f79b34cce12feb16449cdb73579d9e"
+  },
+  {
+    "path": "werewolf/beta.py",
+    "sha256": "b6f9e7491d38a04fdc44d08958eba571a0e750fcaac1aa7d6b688633de105050"
+  },
+  {
+    "path": "werewolf/cards.py",
+    "sha256": "1aa7c2313a0f7789c85bf192cc4df9d1c8b078b5bd6b26cb1d16098fc4706899"
+  },
+  {
+    "path": "werewolf/community.py",
+    "sha256": "5c68fa9266958a931e4de2e665aae6332969f15fd9ac1ba70a35dd5de1e838a8"
+  },
+  {
+    "path": "werewolf/engine.py",
+    "sha256": "435d0ce22fc4b35718d05521a17a45a0a62037ca9fddabf1acbd8a266172bcf7"
+  },
+  {
+    "path": "werewolf/presentation.py",
+    "sha256": "7f51a11a53bbdb694eeb278e07918644147920f0d2cede9788cd4f27ca1e86e8"
+  },
+  {
+    "path": "werewolf/ritual.py",
+    "sha256": "929a345a7b850cb68e020b6bb98bad592e34d0c9dc785b72f27500624f159f50"
+  },
+  {
+    "path": "werewolf/store.py",
+    "sha256": "95343128e212b0b9f7ff877148d31a7fcc38119618930aeb52b743144571e88c"
+  }
+]

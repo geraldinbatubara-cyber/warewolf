@@ -1,0 +1,38 @@
+import pytest
+from pathlib import Path
+from werewolf.community import cloud_settings
+from werewolf.store import Store
+from werewolf.engine import config
+
+@pytest.mark.parametrize('value',[None,'short',' '*32,123,'x'*257])
+def test_cloud_rejects_missing_or_bad_key(value,tmp_path):
+    with pytest.raises(ValueError): cloud_settings({'WHV_BETA_KEY':value},tmp_path)
+
+def test_cloud_path_shared_and_isolated(tmp_path):
+    key='secret-test-key-for-local-tests-only'
+    p,k=cloud_settings({'WHV_BETA_KEY':key},tmp_path)
+    assert k==key and Path(p)==tmp_path/'.whv-local/community.sqlite3'
+    assert cloud_settings({'WHV_BETA_KEY':key},tmp_path)==(p,k)
+    a=Store(p,False); b=Store(p,False)
+    a.register('alice','password123')
+    assert b.login('alice','password123')=='alice'
+    assert not (tmp_path/'.whv-local/dev.sqlite3').exists()
+    with pytest.raises(ValueError): Store(p,True)
+
+def test_cloud_uat_disabled(tmp_path):
+    p,_=cloud_settings({'WHV_BETA_KEY':'x'*32},tmp_path)
+    a=Store(p,False);a.register('alice','password123')
+    for mode in ('Manual','Accelerated'):
+        with pytest.raises(ValueError): a.create('alice',config(6,mode))
+
+def test_cloud_access_driven_phase(tmp_path):
+    p,_=cloud_settings({'WHV_BETA_KEY':'x'*32},tmp_path)
+    now=[1000];a=Store(p,False,clock=lambda:now[0]);b=Store(p,False,clock=lambda:now[0])
+    names=[f'player{i}' for i in range(6)]
+    for n in names:a.register(n,'password123')
+    code=a.create(names[0],config(6,'Express'))
+    for n in names:b.join(n,code);a.ready(n,code)
+    a.start(names[0],code);now[0]+=15
+    assert b.game_view(names[0],code)['phase']=='NIGHT_ACTION'
+    now[0]+=120
+    assert a.game_view(names[1],code)['phase']=='DAY_DISCUSSION'

@@ -1,0 +1,3 @@
+streamlit>=1.42,<2
+argon2-cffi>=23.1,<26
+pytest>=8,<10

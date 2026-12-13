@@ -1,0 +1,14 @@
+.venv/
+.whv-local/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+storage/
+.streamlit/secrets.toml
